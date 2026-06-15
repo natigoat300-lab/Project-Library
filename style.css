@@ -45,8 +45,12 @@ body {
     background-color: antiquewhite;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: 20px;
+    flex-wrap: wrap;
     flex-grow: 1;
+    margin-bottom: 40px;
+
+    
 }
 .books-store > div {
     background-color: rgba(218, 215, 214, 0.911);
@@ -88,4 +92,71 @@ h1 {
 }
 .add {
     padding: 15px 160px;
+}
+.card-container {
+    background-color: rgb(236, 236, 196);
+    padding: 20px;
+    border: solid white 2px;
+
+}
+.card-container > div {
+    font-size: 30px;
+    font-family: 'Times New Roman', Times, serif;
+}
+.cards {
+    display: flex;
+    gap: 10px;
+}
+.aboutBook {
+    font-size: 1.3rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+.bookValue {
+    font-size: 1.3rem;
+}
+.btns {
+    display: flex;
+    gap: 20px;
+    padding: 5px;
+}
+.btns button {
+    background-color: #63daf2;
+    padding: 10px 40px;
+    border-radius: 15px;
+    color: white;
+    border: solid white 0px;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.dialog-form :first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px 0px;
+
+}
+.dialog-form :nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.dialog-form :nth-child(4) {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+
+}
+span {
+    color: red;
+    font-size: 1.4rem;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    
+
+}
+.dialog-form button {
+    min-width: 100%;
+    padding: 10px 0px;
 }
