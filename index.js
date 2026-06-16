@@ -1,16 +1,19 @@
 
 const myLibrary = [];
 
-function Book(title, author, pages, id) {
+function Book(title, author, pages, id, isRead) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.id = id;
+    this.isRead = isRead;
 }
 const myBooks = document.querySelector(".books");
 const bTitle = document.querySelector("#title");
 const bAuthor = document.querySelector("#author");
 const bPages = document.querySelector("#number");
+const checkbox = document.getElementById("checkbox")
+
 
 function addBookToLibrary(e) {
   e.preventDefault();
@@ -18,10 +21,13 @@ function addBookToLibrary(e) {
   const author = bAuthor.value;
   const pages = bPages.value;
   const id = crypto.randomUUID();
-  const newBook = new Book(title, author, pages, id);
+  const isRead = checkbox.checked;
+
+  const newBook = new Book(title, author, pages, id, isRead);
   myLibrary.push(newBook);
 
 }
+
 // modal
 const modal = document.getElementById('modal');
 const Dtitle = document.getElementById('Dtitle')
@@ -29,7 +35,10 @@ const Dauthor = document.getElementById('Dauthor')
 const Dpages = document.getElementById('Dpages')
 //close button
 const closeBtn = document.getElementById('closeBtn')
-
+ closeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.close()
+})
 
 
 function displayBooks() {
@@ -88,61 +97,31 @@ function displayBooks() {
         // status read or not
         const status = document.createElement("div");
         bookValue.append(status);
-        status.textContent = "read or not";
-        
+        status.textContent = book.isRead ? "Read" : "Not Read Yet";
+
+
         // btn container
         const btns = document.createElement("div");
         cardContainer.append(btns);
         btns.classList.add("btns");
-        
         // Edit btn
         const editBtn = document.createElement("button");
         btns.append(editBtn);
         editBtn.textContent = "Edit";
         editBtn.classList.add("editBtn")
-        editBtn.addEventListener("click", () => {
-            Dtitle.value = book.title;
-            Dauthor.value = book.author;
-            Dpages.value = book.pages;
-            modal.showModal();
-        
-            
-
-        })
-        closeBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            modal.close();
-        })
-        const updateBtn = document.getElementById('updateBtn')
-        updateBtn.setAttribute("data-number", book.id);
-        updateBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            bTitle.value = Dtitle.value;
-            bAuthor.value = Dauthor.value;
-            bPages.value = Dpages.value;
-            const idToFind = e.target.dataset.number;
-            const indexToRemove = myLibrary.findIndex(item => item.id === idToFind);
-            if (indexToRemove !== -1) {
-            myLibrary.splice(indexToRemove, 1)
-            
-            }
-            addBookToLibrary(e);
-            displayBooks();
-            modal.close();
-            bTitle.value = "";
-            bAuthor.value = "";
-            bPages.value = "";
-            Dtitle.value = "";
-            Dauthor.value = "";
-            Dpages.value = "";
-        })
+        editBtn.setAttribute("data-id", book.id)
+    
+        //delet 
         const deletBtn = document.createElement("button");
         btns.append(deletBtn);
         deletBtn.textContent = "Delet";
         deletBtn.classList.add("deletBtnn");
-        deletBtn.setAttribute("data-id", book.id);
+        deletBtn.setAttribute("data-id", book.id)
     });
 }
+ const updateBtn = document.getElementById('updateBtn')
+updateBtn.classList.add("updateBtn")
+
 
 myBooks.addEventListener("click", (e) => {
     if (e.target.classList.contains("deletBtnn")) {
@@ -153,8 +132,41 @@ myBooks.addEventListener("click", (e) => {
             myLibrary.splice(indexToRemove, 1)
             displayBooks()
         }
-}});
+    }
+    if (e.target.classList.contains("editBtn")) {
+        e.preventDefault();
+        const idToFind = e.target.dataset.id;
+        const indexToEdit = myLibrary.findIndex(item => item.id === idToFind);
+        updateBtn.setAttribute("data-id", myLibrary[indexToEdit].id)
+        Dtitle.value = myLibrary[indexToEdit].title;
+        Dauthor.value = myLibrary[indexToEdit].author;
+        Dpages.value = myLibrary[indexToEdit].pages;
+        Dcheckbox.checked = myLibrary[indexToEdit].isRead;
+        modal.showModal();
+    }
 
+
+});
+modal.addEventListener("click", (e) => {
+    if (e.target.classList.contains("updateBtn")) {
+        e.preventDefault();
+        const idToFind = e.target.dataset.id;
+        const index = myLibrary.findIndex(item => item.id === idToFind);
+
+        if (index !== -1) {
+            const updatedBook = new Book(Dtitle.value, Dauthor.value, Dpages.value, idToFind, Dcheckbox.checked);
+            myLibrary.splice(index, 1, updatedBook)
+        }    
+        displayBooks() 
+        Dtitle.value = "";
+        Dauthor.value = "";
+        Dpages.value = "";
+        modal.close();
+            
+        
+    }
+
+})
 
 
 const addBooks = document.querySelector(".add");
