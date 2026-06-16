@@ -22,7 +22,16 @@ function addBookToLibrary(e) {
   myLibrary.push(newBook);
 
 }
+// modal
 const modal = document.getElementById('modal');
+const Dtitle = document.getElementById('Dtitle')
+const Dauthor = document.getElementById('Dauthor')
+const Dpages = document.getElementById('Dpages')
+//close button
+const closeBtn = document.getElementById('closeBtn')
+
+
+
 function displayBooks() {
     myBooks.innerHTML = "";
     myLibrary.forEach((book) => {
@@ -92,11 +101,41 @@ function displayBooks() {
         editBtn.textContent = "Edit";
         editBtn.classList.add("editBtn")
         editBtn.addEventListener("click", () => {
+            Dtitle.value = book.title;
+            Dauthor.value = book.author;
+            Dpages.value = book.pages;
             modal.showModal();
+        
+            
+
         })
-        
-        
-        // Delete btn
+        closeBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            modal.close();
+        })
+        const updateBtn = document.getElementById('updateBtn')
+        updateBtn.setAttribute("data-number", book.id);
+        updateBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            bTitle.value = Dtitle.value;
+            bAuthor.value = Dauthor.value;
+            bPages.value = Dpages.value;
+            const idToFind = e.target.dataset.number;
+            const indexToRemove = myLibrary.findIndex(item => item.id === idToFind);
+            if (indexToRemove !== -1) {
+            myLibrary.splice(indexToRemove, 1)
+            
+            }
+            addBookToLibrary(e);
+            displayBooks();
+            modal.close();
+            bTitle.value = "";
+            bAuthor.value = "";
+            bPages.value = "";
+            Dtitle.value = "";
+            Dauthor.value = "";
+            Dpages.value = "";
+        })
         const deletBtn = document.createElement("button");
         btns.append(deletBtn);
         deletBtn.textContent = "Delet";
@@ -104,6 +143,7 @@ function displayBooks() {
         deletBtn.setAttribute("data-id", book.id);
     });
 }
+
 myBooks.addEventListener("click", (e) => {
     if (e.target.classList.contains("deletBtnn")) {
         const idToFind = e.target.dataset.id;
@@ -114,13 +154,15 @@ myBooks.addEventListener("click", (e) => {
             displayBooks()
         }
 }});
+
+
+
 const addBooks = document.querySelector(".add");
 addBooks.addEventListener("click", (e) => {
     if (bTitle.value !== "" && bAuthor.value !== "" && bPages.value !== "") {
 
         addBookToLibrary(e); 
         displayBooks();
-
         bTitle.value = "";
         bAuthor.value = "";
         bPages.value = "";

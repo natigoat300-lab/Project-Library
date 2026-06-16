@@ -146,17 +146,17 @@ h1 {
     display: flex;
     align-items: center;
     gap: 5px;
-
-
 }
-span {
-    color: red;
-    font-size: 1.4rem;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    
 
-}
-.dialog-form button {
+
+.dialog-form > button {
     min-width: 100%;
     padding: 10px 0px;
+}
+.dialog-form :first-child > button {
+    color: red;
+    border: solid white 0px;
+    background-color: white;
+    font-size: 1.3rem;
+    font-family: monospace;
 }
