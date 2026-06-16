@@ -43,7 +43,7 @@ body {
 .books-store {
     display: flex;
     background-color: antiquewhite;
-    align-items: center;
+    
     justify-content: center;
     border-radius: 20px;
     flex-wrap: wrap;
@@ -54,10 +54,11 @@ body {
 }
 .books-store > div {
     background-color: rgba(218, 215, 214, 0.911);
-    height: 600px;
+    min-height: 700px;
     width: 400px;
     margin: 40px;
 }
+
 input {
     height: 50px;
     border-radius: 10px;
