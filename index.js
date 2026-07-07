@@ -1,12 +1,16 @@
 
 const myLibrary = [];
 
-function Book(title, author, pages, id, isRead) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.id = id;
-    this.isRead = isRead;
+
+class Book {
+    constructor(title, author, pages, id, isRead) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.id = id;
+        this.isRead = isRead;
+    }
+
 }
 const myBooks = document.querySelector(".books");
 const bTitle = document.querySelector("#title");
@@ -25,6 +29,7 @@ function addBookToLibrary(e) {
 
   const newBook = new Book(title, author, pages, id, isRead);
   myLibrary.push(newBook);
+
 
 }
 
